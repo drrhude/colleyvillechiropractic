@@ -2,8 +2,8 @@
 
 Static site for www.colleyvillechiropractic.com. Booking runs through Jane; online programs and member login run through RESET (resethybridrecovery.com) and GoHighLevel.
 
-## Status: not live yet
-The domain still points to Squarespace. Do not switch DNS until every page below exists here.
+## Status: LIVE (DNS switched Dec 8, 2026)
+Domain DNS is managed in Squarespace (A records to GitHub Pages, www CNAME to drrhude.github.io). Keep Squarespace active until Jan 8, 2027 as a rollback.
 
 ## URL map (keep these paths to protect Google rankings)
 | Current URL | New site |
