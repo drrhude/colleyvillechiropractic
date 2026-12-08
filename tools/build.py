@@ -12,7 +12,7 @@ SITE = "https://www.colleyvillechiropractic.com/"
 JANE = "https://colleyvillechiropractic.janeapp.com/"
 NAME = "Colleyville Chiropractic | CVC Spine"
 # Analytics: paste your GA4 Measurement ID (looks like G-XXXXXXXXXX). Leave blank to load no tracking.
-GA4_ID = ""
+GA4_ID = "G-Y2DWNXFMZK"  # same GA4 property the Squarespace site uses, so history carries over
 HOME_FAQ = ["What happens at my first visit?", "How much is the first visit?", "Do you take insurance?",
             "Do I need a referral to see a chiropractor?", "Do adjustments hurt?", "How many visits will I need?"]
 # Social profiles: add a URL to show its icon in the footer and in Google's business data (schema sameAs). Blank = hidden.
@@ -137,8 +137,10 @@ def head(m, r):
     graph += m.get("ld", [])
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
     preload = f'<link rel="preload" as="image" href="{r}{m["preload"]}" fetchpriority="high">\n' if m.get("preload") else ""
-    ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
-          f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA4_ID}');</script>\n") if GA4_ID else ""
+    # Only load analytics on the real domain, so preview visits don't pollute the data.
+    ga = ("<script>if(/(^|\\.)(colleyvillechiropractic|cvcspine)\\.com$/.test(location.hostname)){"
+          f"var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';document.head.appendChild(g);"
+          f"window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{GA4_ID}');}}</script>\n") if GA4_ID else ""
     en_path = EN_OF.get(m["path"], m["path"]) if lang == "es" else m["path"]
     es_path = ES_PAIRS.get(en_path)
     alts = ""
@@ -280,7 +282,7 @@ def footer(r):
         <p style="margin-top:12px">Mon + Wed 9 to 6 · Tue 2 to 6<br>Thu by appointment · Sat 9 to 12</p>
       </div>
       <div><h4>Treatments</h4><ul class="cols">{t}</ul></div>
-      <div><h4>Who We Care For</h4><ul>{p}</ul><h4 style="margin-top:28px">Conditions</h4><ul><li><a href="{r}conditions/">Where It Hurts (Body Map)</a></li>{c}</ul><h4 style="margin-top:28px">Clinic</h4><ul><li><a href="{r}our-approach/">Our Approach</a></li><li><a href="{r}team/">Team</a></li><li><a href="{r}pricing/">Pricing + Insurance</a></li><li><a href="{r}faqs/">FAQs</a></li><li><a href="{r}contact/">Contact</a></li><li><a href="{r}affiliate/">Partner With Us</a></li></ul></div>
+      <div><h4>Who We Care For</h4><ul>{p}</ul><h4 style="margin-top:28px">Conditions</h4><ul><li><a href="{r}conditions/">Where It Hurts (Body Map)</a></li>{c}</ul><h4 style="margin-top:28px">Clinic</h4><ul><li><a href="{r}our-approach/">Our Approach</a></li><li><a href="{r}team/">Team</a></li><li><a href="{r}pricing/">Pricing + Insurance</a></li><li><a href="{r}faqs/">FAQs</a></li><li><a href="{r}contact/">Contact</a></li><li><a href="{r}areas-we-serve/">Areas We Serve</a></li><li><a href="{r}affiliate/">Partner With Us</a></li></ul></div>
       <div><h4>Connect</h4><ul><li><a href="tel:+18174207696">Call (817) 420-7696</a></li><li><a href="sms:+18174207696">Text Us</a></li><li><a href="https://resethybridrecovery.com/" target="_blank" rel="noopener">RESET Online Programs</a></li><li><a href="#" data-portal>Member Login</a></li></ul>{social_html()}</div>
     </div>
     <p class="disclaimer">The information on this site is for education and is not a diagnosis or a substitute for an exam. Results vary from person to person. If you have a medical emergency, call 911.</p>
