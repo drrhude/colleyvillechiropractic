@@ -749,7 +749,7 @@ nav.main .lang-switch:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 @keyframes bmTurnIn{from{transform:rotateY(-90deg) scale(.96);opacity:.2}to{transform:none;opacity:1}}
 .bm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,#000 70%,transparent 100%);transition:opacity .2s;filter:drop-shadow(0 0 18px rgba(180,147,90,.18))}
 .bm-fig[data-view="f"] .bm-b,.bm-fig[data-view="b"] .bm-f{opacity:0}
-.bm-scan{position:absolute;left:8%;right:8%;height:18%;top:-18%;background:linear-gradient(to bottom,transparent,rgba(180,147,90,.16) 85%,rgba(236,230,217,.55) 99%,transparent);mix-blend-mode:screen;animation:bmScan 5.5s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+.bm-scan{position:absolute;left:0;right:0;height:14%;top:-14%;background:linear-gradient(to bottom,transparent,rgba(180,147,90,.07) 80%,rgba(236,230,217,.45) 99%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mix-blend-mode:screen;animation:bmScan 5.5s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
 @keyframes bmScan{0%{top:-18%;opacity:0}8%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
 .bm-dots{position:absolute;inset:0}
 .bm-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2}
