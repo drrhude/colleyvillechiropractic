@@ -47,6 +47,9 @@ PHOTOS = {
   "senior-chiropractic": ("dr-rudy-spine", [540, 900], 1353/900, "Dr. Rudy holding a spine model"),
 }
 TODAY = datetime.date.today().isoformat()
+import hashlib
+def _v(name): return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+V = {n: _v(n) for n in ("site.css", "site.js", "bodymap.js")}
 ARROW = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 
 CLINIC = {
@@ -169,7 +172,7 @@ def head(m, r):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={V['site.css']}">
 {preload}{ga}{ld}
 </head>"""
 
@@ -259,7 +262,7 @@ def footer_es(r):
   <a class="btn btn-ghost" href="tel:+18174207696">Llamar</a>
   <a class="btn btn-primary" href="{JANE}" data-jane="special">Visita de $67</a>
 </div>
-<script src="{r}assets/site.js"></script>
+<script src="{r}assets/site.js?v={V['site.js']}"></script>
 </body>
 </html>
 """
@@ -289,7 +292,7 @@ def footer(r):
   <a class="btn btn-primary" href="{JANE}" data-jane="special">Book $67 Visit</a>
 </div>
 <!-- GHL text widget goes here (paste the existing chat widget script) -->
-<script src="{r}assets/site.js"></script>
+<script src="{r}assets/site.js?v={V['site.js']}"></script>
 </body>
 </html>
 """
@@ -299,7 +302,7 @@ def write(m, body):
     if "{{home_faq}}" in body:
         qa = {q: a for _, items in FAQ_GROUPS for q, a in items}
         body = body.replace("{{home_faq}}", faq_html([(q, qa[q]) for q in HOME_FAQ]))
-    body = body.replace("{{root}}", r).replace("{{jane}}", JANE)
+    body = body.replace("assets/bodymap.js\"", "assets/bodymap.js?v=" + V["bodymap.js"] + "\"").replace("{{root}}", r).replace("{{jane}}", JANE)
     es = lang_of(m) == "es"
     page = head(m, r) + "\n" + header(r, m.get("nav", ""), m) + '\n<main id="main">\n' + body + "\n</main>\n" + (footer_es(r) if es else footer(r))
     if not es:  # Spanish headings use sentence case
