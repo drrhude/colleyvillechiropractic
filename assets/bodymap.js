@@ -3,8 +3,8 @@
    Optional: data-grid="#selector" renders a crawlable list of every region there. */
 (function () {
   var IMG = {
-    f: "https://d8j0ntlcm91z4.cloudfront.net/user_3KzGTAUL3KPuuTnCs85a5YjPF6u/hf_20261208_173026_e051c99a-daef-47cd-afc7-6ff2f508e77c.png",
-    b: "https://d8j0ntlcm91z4.cloudfront.net/user_3KzGTAUL3KPuuTnCs85a5YjPF6u/hf_20261208_173025_47c34854-fcad-4271-92cc-c9af9178b130.png"
+    f: "assets/img/bodymap-front.webp",
+    b: "assets/img/bodymap-back.webp"
   };
   // f / b = [x%, y%] of the hotspot on the front / back image
   var R = [
@@ -57,8 +57,8 @@
     el.innerHTML =
       '<div class="bm-stage" tabindex="-1">' +
         '<div class="bm-fig" data-view="f">' +
-          '<img class="bm-img bm-f" src="' + IMG.f + '" alt="Front view of a body scan" width="880" height="1168" decoding="async">' +
-          '<img class="bm-img bm-b" src="' + IMG.b + '" alt="Back view of a body scan" width="880" height="1168" decoding="async" loading="lazy">' +
+          '<img class="bm-img bm-f" src="' + root + IMG.f + '" alt="Front view of a body scan" width="880" height="1168" decoding="async">' +
+          '<img class="bm-img bm-b" src="' + root + IMG.b + '" alt="Back view of a body scan" width="880" height="1168" decoding="async" loading="lazy">' +
           '<span class="bm-scan" aria-hidden="true"></span>' +
           '<div class="bm-dots"></div>' +
         '</div>' +
