@@ -140,7 +140,7 @@ def head(m, r):
     # Only load analytics on the real domain, so preview visits don't pollute the data.
     ga = ("<script>if(/(^|\\.)(colleyvillechiropractic|cvcspine)\\.com$/.test(location.hostname)){"
           f"var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';document.head.appendChild(g);"
-          f"window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{GA4_ID}');}}</script>\n") if GA4_ID else ""
+          f"window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{GA4_ID}');gtag('config','AW-17701789090');!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','514303165006418');fbq('track','PageView');}}</script>\n" + '<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6744ee5f29fc591294cacb0c" defer></script>\n') if GA4_ID else ""
     en_path = EN_OF.get(m["path"], m["path"]) if lang == "es" else m["path"]
     es_path = ES_PAIRS.get(en_path)
     alts = ""
