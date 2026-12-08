@@ -24,7 +24,7 @@
      sum:"Mid-back pain is one of the most common complaints we see from desk workers, parents and lifters. Stiff joints between the shoulder blades are often the driver.",
      conds:[["Mid-back pain","Ache or burning between the shoulder blades"],["Posture strain","From sitting, driving or carrying kids"],["Rib + joint stiffness","Sharp pain with a deep breath or twist"]],
      tx:[["Chiropractic","services/"],["Cupping","cupping-therapy/"],["Massage","massagetherapy/"]]},
-    {id:"elbow", label:"Elbow + Wrist", f:[67.8,34], b:[67.8,33.4],
+    {id:"elbow", label:"Elbow + Wrist", f:[68.5,34.5], b:[67.8,33.4],
      sum:"Elbow and wrist pain is usually a tendon that's done too much, too fast. Shockwave and loading the tendon the right way are what actually change it.",
      conds:[["Tennis elbow","Pain on the outside of the elbow"],["Golfer's elbow","Pain on the inside of the elbow"],["Wrist + forearm strain","From typing, lifting or sport"]],
      tx:[["Shockwave","shockwavetherapy/"],["Functional Rehab","functionalrehab/"],["Ultrasound","therapeutic-ultrasound/"]]},
@@ -40,7 +40,7 @@
      sum:"Most knee pain isn't a knee problem alone. The hip, ankle and how you load the leg all play a part, so we treat the whole chain.",
      conds:[["Runner's knee","Pain around or behind the kneecap"],["Patellar tendinopathy","Pain just below the kneecap"],["Knee arthritis pain","Stiffness and ache with stairs"],["IT band pain","Pain on the outside of the knee"]],
      tx:[["Shockwave","shockwavetherapy/"],["Functional Rehab","functionalrehab/"],["Sports Chiropractic","sports-chiropractic/"]]},
-    {id:"foot", label:"Foot + Ankle", f:[59,93.5], b:[42.3,95.5],
+    {id:"foot", label:"Foot + Ankle", f:[58.5,89.5], b:[42.3,91.5],
      sum:"Heel and Achilles pain respond really well to shockwave. Numbness, burning or tingling in the feet is a different problem, and that's what NeuroPath is for.",
      conds:[["Plantar fasciitis","Heel pain with your first steps in the morning"],["Achilles tendinopathy","Pain or stiffness above the heel"],["Ankle sprains","Rolled ankles that never quite healed"],["Neuropathy","Numbness, tingling or burning in the feet"]],
      tx:[["Shockwave","shockwavetherapy/"],["NeuroPath","neuropath/"],["Numb Feet","numb-feet/"]]}

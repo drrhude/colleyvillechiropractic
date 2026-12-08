@@ -740,14 +740,14 @@ nav.main .lang-switch:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .bodymap-sec{background:var(--pine);color:#fff;position:relative;overflow:hidden}
 .bodymap-sec .label{color:var(--brass)}
 .bodymap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.bm-stage{position:relative;perspective:1200px;--rx:0deg;--ry:0deg;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.bm-stage{position:relative;perspective:1200px;padding:22px 0 58px;--rx:0deg;--ry:0deg;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .bm-stage::before{content:"";position:absolute;inset:4% 8%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(169,174,152,.22),rgba(180,147,90,.06) 45%,transparent 70%);filter:blur(8px)}
 .bm-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(169,174,152,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(169,174,152,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 72%)}
-.bm-fig{position:relative;aspect-ratio:880/1168;max-height:min(78vh,720px);margin:0 auto;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease);transform-style:preserve-3d;z-index:1}
+.bm-fig{position:relative;aspect-ratio:880/1168;max-height:min(78vh,720px);margin:0 auto;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease);z-index:1;background:radial-gradient(ellipse 60% 55% at 50% 45%,#2b3328 0%,var(--pine) 75%)}
 .bm-fig.turning{transform:rotateY(90deg) scale(.96);opacity:.2;transition:transform .26s ease-in,opacity .26s ease-in}
 .bm-fig.turning-in{animation:bmTurnIn .32s var(--ease)}
 @keyframes bmTurnIn{from{transform:rotateY(-90deg) scale(.96);opacity:.2}to{transform:none;opacity:1}}
-.bm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;transition:opacity .2s;filter:drop-shadow(0 0 18px rgba(180,147,90,.18))}
+.bm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,#000 70%,transparent 100%);transition:opacity .2s;filter:drop-shadow(0 0 18px rgba(180,147,90,.18))}
 .bm-fig[data-view="f"] .bm-b,.bm-fig[data-view="b"] .bm-f{opacity:0}
 .bm-scan{position:absolute;left:8%;right:8%;height:18%;top:-18%;background:linear-gradient(to bottom,transparent,rgba(180,147,90,.16) 85%,rgba(236,230,217,.55) 99%,transparent);mix-blend-mode:screen;animation:bmScan 5.5s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
 @keyframes bmScan{0%{top:-18%;opacity:0}8%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
@@ -759,7 +759,7 @@ nav.main .lang-switch:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .bm-dot .tip{position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:rgba(31,37,29,.82);border:1px solid rgba(180,147,90,.55);padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 .bm-dot:hover .tip,.bm-dot:focus-visible .tip,.bm-dot.on .tip{opacity:1}
 @keyframes bmPulse{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.5);opacity:0}}
-.bm-hud{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-between;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:rgba(169,174,152,.75);z-index:2;pointer-events:none}
+.bm-hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:rgba(169,174,152,.75);z-index:2;pointer-events:none}
 .bm-turn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;font:600 13px/1 var(--sans);color:var(--cream);background:rgba(31,37,29,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(180,147,90,.55);border-radius:999px;padding:10px 16px;cursor:pointer}
 .bm-turn:hover{background:rgba(74,80,64,.8)}
 .bm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
