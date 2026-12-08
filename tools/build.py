@@ -42,6 +42,8 @@ PHOTOS = {
   "services": ("adjustment-side-posture", [700, 1200], 1542/1200, "Dr. Rudy giving a side-posture chiropractic adjustment"),
   "sports-chiropractic": ("adjustment-lumbar", [540, 900], 1094/900, "Dr. Rudy treating a patient's low back"),
   "functionalrehab": ("vibration-plates", [600, 1000], 1.333, "Vibration plates at Colleyville Chiropractic"),
+  "sciatica": ("adjustment-side-posture", [700, 1200], 1542/1200, "Dr. Rudy adjusting a patient's low back for sciatica"),
+  "low-back-pain": ("adjustment-lumbar", [540, 900], 1094/900, "Dr. Rudy treating a patient's low back pain"),
   "senior-chiropractic": ("dr-rudy-spine", [540, 900], 1353/900, "Dr. Rudy holding a spine model"),
 }
 TODAY = datetime.date.today().isoformat()
@@ -245,7 +247,7 @@ def footer_es(r):
         <p style="margin-top:18px;max-width:34ch">1001 Glade Rd, Suite 120<br>Colleyville, TX 76034<br><a href="tel:+18174207696">(817) 420-7696</a></p>
         <p style="margin-top:12px">Lun + Mié 9 a 6 · Mar 2 a 6<br>Jue con cita · Sáb 9 a 12</p>
       </div>
-      <div><h4>En español</h4><ul><li><a href="{r}es/">Inicio</a></li><li><a href="{r}es/servicios/">Servicios</a></li><li><a href="{r}es/neuropatia/">Neuropatía (NeuroPath)</a></li><li><a href="{r}es/precios/">Precios + Seguro</a></li><li><a href="{r}es/contacto/">Contacto</a></li></ul></div>
+      <div><h4>En español</h4><ul><li><a href="{r}es/">Inicio</a></li><li><a href="{r}es/servicios/">Servicios</a></li><li><a href="{r}es/neuropatia/">Neuropatía (NeuroPath)</a></li><li><a href="{r}es/ciatica/">Ciática</a></li><li><a href="{r}es/dolor-de-espalda/">Dolor de espalda</a></li><li><a href="{r}es/dolor-de-cuello/">Dolor de cuello</a></li><li><a href="{r}es/precios/">Precios + Seguro</a></li><li><a href="{r}es/contacto/">Contacto</a></li></ul></div>
       <div><h4>En inglés</h4><ul><li><a href="{r}team/" hreflang="en">Equipo</a></li><li><a href="{r}faqs/" hreflang="en">Preguntas frecuentes</a></li><li><a href="{r}our-approach/" hreflang="en">Nuestro enfoque</a></li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="tel:+18174207696">Llame al (817) 420-7696</a></li><li><a href="sms:+18174207696">Envíenos un mensaje</a></li><li><a href="https://resethybridrecovery.com/es/" target="_blank" rel="noopener">Programas RESET en línea</a></li></ul>{social_html()}</div>
     </div>
@@ -265,7 +267,7 @@ def footer_es(r):
 def footer(r):
     t = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] == "treatments")
     p = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] == "people")
-    c = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] == "conditions")
+    c = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] in ("pain", "conditions"))
     return f"""<footer>
   <div class="wrap">
     <div class="foot">
@@ -275,7 +277,7 @@ def footer(r):
         <p style="margin-top:12px">Mon + Wed 9 to 6 · Tue 2 to 6<br>Thu by appointment · Sat 9 to 12</p>
       </div>
       <div><h4>Treatments</h4><ul class="cols">{t}</ul></div>
-      <div><h4>Who We Care For</h4><ul>{p}</ul><h4 style="margin-top:28px">Nerve Conditions</h4><ul>{c}</ul><h4 style="margin-top:28px">Clinic</h4><ul><li><a href="{r}our-approach/">Our Approach</a></li><li><a href="{r}team/">Team</a></li><li><a href="{r}pricing/">Pricing + Insurance</a></li><li><a href="{r}faqs/">FAQs</a></li><li><a href="{r}contact/">Contact</a></li><li><a href="{r}affiliate/">Partner With Us</a></li></ul></div>
+      <div><h4>Who We Care For</h4><ul>{p}</ul><h4 style="margin-top:28px">Conditions</h4><ul><li><a href="{r}conditions/">Where It Hurts (Body Map)</a></li>{c}</ul><h4 style="margin-top:28px">Clinic</h4><ul><li><a href="{r}our-approach/">Our Approach</a></li><li><a href="{r}team/">Team</a></li><li><a href="{r}pricing/">Pricing + Insurance</a></li><li><a href="{r}faqs/">FAQs</a></li><li><a href="{r}contact/">Contact</a></li><li><a href="{r}affiliate/">Partner With Us</a></li></ul></div>
       <div><h4>Connect</h4><ul><li><a href="tel:+18174207696">Call (817) 420-7696</a></li><li><a href="sms:+18174207696">Text Us</a></li><li><a href="https://resethybridrecovery.com/" target="_blank" rel="noopener">RESET Online Programs</a></li><li><a href="#" data-portal>Member Login</a></li></ul>{social_html()}</div>
     </div>
     <p class="disclaimer">The information on this site is for education and is not a diagnosis or a substitute for an exam. Results vary from person to person. If you have a medical emergency, call 911.</p>
@@ -334,7 +336,7 @@ L = {
             tell="Tell us before treatment if any of these apply:", research="What the research says.", pricing="Pricing",
             members="Members save on most services.", see_mem="See memberships and all pricing", see_all="See all pricing",
             faq="Common Questions", faq_p="Have another question? Call or text (817) 420-7696.", paired="Often Paired With",
-            paired_p="Most plans combine two or three treatments.", crumbs={"people": "Who We Care For", "conditions": "Conditions"},
+            paired_p="Most plans combine two or three treatments.", crumbs={"people": "Who We Care For", "conditions": "Conditions", "pain": "Conditions"},
             crumb_default="Services", hub="treatments/", pricing_url="pricing/"),
  "es": dict(learn="Ver más", reviewed="Revisado por", updated="Actualizado en " + REVIEWED_ES, ready="¿Listo para empezar?",
             ready_p="Reserve en línea en menos de un minuto, o llame o escriba al (817) 420-7696. Hablamos español.", call_us="Llámenos",
@@ -346,7 +348,7 @@ L = {
             tell="Avísenos antes del tratamiento si algo de esto aplica:", research="Lo que dice la investigación.", pricing="Precio",
             members="Los miembros ahorran en la mayoría de los servicios.", see_mem="Ver membresías y todos los precios", see_all="Ver todos los precios",
             faq="Preguntas frecuentes", faq_p="¿Tiene otra pregunta? Llame o escriba al (817) 420-7696. Le atendemos en español.", paired="Se combina con",
-            paired_p="La mayoría de los planes combinan dos o tres tratamientos.", crumbs={"people": "Para quién", "conditions": "Condiciones"},
+            paired_p="La mayoría de los planes combinan dos o tres tratamientos.", crumbs={"people": "Para quién", "conditions": "Condiciones", "pain": "Condiciones"},
             crumb_default="Servicios", hub="es/servicios/", pricing_url="es/precios/"),
 }
 
@@ -440,7 +442,7 @@ def service_page(s, lang="en"):
     {related_html(s["conditions"], lang)}
   </div>
 </section>'''
-    helps_h = t["symptoms"] if s["group"] == "conditions" else t["helps"]
+    helps_h = t["symptoms"] if s["group"] in ("conditions", "pain") else t["helps"]
     if s["group"] == "treatments" and lang == "en":
         who = s["short"] if s["short"] == "NeuroPath" else s["short"].lower()
     else:
@@ -520,6 +522,9 @@ def service_meta(s, lang="en"):
     home, hub = ("Inicio", "es/") if lang == "es" else ("Home", "")
     therapy = {"@type": s["schema"], "name": s["name"], "description": s["what"], "url": SITE + s["path"] + "/",
                "provider": {"@id": SITE + "#clinic"}}
+    if s["schema"] == "MedicalCondition":
+        therapy.pop("provider")
+        therapy["possibleTreatment"] = [{"@type": "MedicalTherapy", "name": n} for n in ("Chiropractic adjustment", "Soft-tissue therapy", "Therapeutic exercise")]
     if lang == "es": therapy["inLanguage"] = "es-US"
     m = {"path": s["path"], "nav": "services", "title": s["title"], "desc": s["desc"], "page_type": "MedicalWebPage",
          "reviewed": "2026-10-18", "trail": [(home, hub), (group, t["hub"]), (s["name"], s["path"] + "/")],
@@ -543,6 +548,7 @@ def hub_page():
   <div class="wrap">
     <div class="hub-group"><h2 class="reveal">Treatments</h2>{grid("treatments")}</div>
     <div class="hub-group"><h2 class="reveal">Who We Care For</h2>{grid("people")}</div>
+    <div class="hub-group"><h2 class="reveal">Pain Conditions</h2>{grid("pain")}<p class="reveal" style="margin-top:18px"><a class="inline" href="{{{{root}}}}conditions/">Not sure what it's called? Tap where it hurts on our body map.</a></p></div>
     <div class="hub-group"><h2 class="reveal">Nerve Conditions</h2>{grid("conditions")}</div>
   </div>
 </section>
@@ -574,6 +580,7 @@ def hub_page_es():
   <div class="wrap">
     <div class="hub-group"><h2 class="reveal">Tratamientos</h2>{grid("treatments")}</div>
     <div class="hub-group"><h2 class="reveal">Para quién</h2>{grid("people")}</div>
+    <div class="hub-group"><h2 class="reveal">Dolor y lesiones</h2>{grid("pain")}</div>
     <div class="hub-group"><h2 class="reveal">Problemas de nervios</h2>{grid("conditions")}</div>
   </div>
 </section>
