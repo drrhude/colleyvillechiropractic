@@ -60,6 +60,11 @@ containing `www.colleyvillechiropractic.com` only on launch day.
 4. Point DNS, submit sitemap.xml in Google Search Console.
 5. Keep Squarespace active 30 days as a rollback.
 
+## Blog (/blog/)
+- Posts: `src/blog/<slug>.html` (JSON header + article body). `"status": "draft"` builds a noindex page that isn't listed; `"published"` lists it on /blog/, in the sitemap and in llms.txt.
+- Topic plan: `docs/blog-plan.md`. How posts are drafted and published: `docs/blog-playbook.md`.
+- Every post is approved by Dr. Rudy before its PR is merged.
+
 ## Analytics + conversion tracking
 - Paste your GA4 Measurement ID into `GA4_ID` at the top of `tools/build.py`, then run `python3 tools/build.py`. Blank = no tracking loads.
 - Events sent automatically (assets/site.js): `book_click` (every Jane button, with `booking_type`), `call_click`, `text_click`, `generate_lead` (partner form).

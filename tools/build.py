@@ -270,6 +270,7 @@ def footer_es(r):
 """
 
 def footer(r):
+    blog_li = f'<li><a href="{r}blog/">Blog</a></li>' if PUBLISHED else ""
     t = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] == "treatments")
     p = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] == "people")
     c = "".join(f'<li><a href="{r}{s["path"]}/">{s["short"]}</a></li>' for s in SERVICES if s["group"] in ("pain", "conditions"))
@@ -282,7 +283,7 @@ def footer(r):
         <p style="margin-top:12px">Mon + Wed 9 to 6 · Tue 2 to 6<br>Thu by appointment · Sat 9 to 12</p>
       </div>
       <div><h4>Treatments</h4><ul class="cols">{t}</ul></div>
-      <div><h4>Who We Care For</h4><ul>{p}</ul><h4 style="margin-top:28px">Conditions</h4><ul><li><a href="{r}conditions/">Where It Hurts (Body Map)</a></li>{c}</ul><h4 style="margin-top:28px">Clinic</h4><ul><li><a href="{r}our-approach/">Our Approach</a></li><li><a href="{r}team/">Team</a></li><li><a href="{r}pricing/">Pricing + Insurance</a></li><li><a href="{r}faqs/">FAQs</a></li><li><a href="{r}contact/">Contact</a></li><li><a href="{r}areas-we-serve/">Areas We Serve</a></li><li><a href="{r}affiliate/">Partner With Us</a></li></ul></div>
+      <div><h4>Who We Care For</h4><ul>{p}</ul><h4 style="margin-top:28px">Conditions</h4><ul><li><a href="{r}conditions/">Where It Hurts (Body Map)</a></li>{c}</ul><h4 style="margin-top:28px">Clinic</h4><ul><li><a href="{r}our-approach/">Our Approach</a></li><li><a href="{r}team/">Team</a></li><li><a href="{r}pricing/">Pricing + Insurance</a></li><li><a href="{r}faqs/">FAQs</a></li>{blog_li}<li><a href="{r}contact/">Contact</a></li><li><a href="{r}areas-we-serve/">Areas We Serve</a></li><li><a href="{r}affiliate/">Partner With Us</a></li></ul></div>
       <div><h4>Connect</h4><ul><li><a href="tel:+18174207696">Call (817) 420-7696</a></li><li><a href="sms:+18174207696">Text Us</a></li><li><a href="https://resethybridrecovery.com/" target="_blank" rel="noopener">RESET Online Programs</a></li><li><a href="#" data-portal>Member Login</a></li></ul>{social_html()}</div>
     </div>
     <p class="disclaimer">The information on this site is for education and is not a diagnosis or a substitute for an exam. Results vary from person to person. If you have a medical emergency, call 911.</p>
@@ -632,6 +633,121 @@ def faq_page():
          "page_type": "WebPage", "trail": [("Home", ""), ("FAQs", "faqs/")], "ld": [faq_ld(allq)]}
     return m, body
 
+# ---------------------------------------------------------------- blog
+# Posts live in src/blog/<slug>.html: a <!--post {...} --> JSON header, then the article body (h2, p, ul).
+# "status": "draft" builds the page with noindex and leaves it off /blog/, the sitemap and llms.txt.
+# "status": "published" lists it. See docs/blog-playbook.md.
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+def nice_date(d):
+    y, mo, da = (int(x) for x in d.split("-"))
+    return f"{MONTHS[mo - 1]} {da}, {y}"
+
+def load_posts():
+    posts = []
+    for f in sorted((ROOT / "src" / "blog").glob("*.html")):
+        text = f.read_text()
+        meta = json.loads(re.match(r"<!--post (.*?) -->\n", text, re.S).group(1))
+        meta["body"] = text.split("-->\n", 1)[1]
+        meta["slug"] = f.stem
+        posts.append(meta)
+    pub = sorted([q for q in posts if q.get("status") == "published"], key=lambda q: q["date"], reverse=True)
+    return posts, pub
+
+def post_page(q):
+    path = "blog/" + q["slug"]
+    url = SITE + path + "/"
+    draft = q.get("status") != "published"
+    date = q.get("date") or TODAY
+    updated = q.get("updated") or date
+    lines = " ".join(f'<span class="line"><span>{esc(l)}</span></span>' for l in q["h1"])
+    k, label = q.get("book", ["chiro", "Book Your $67 Visit"])
+    faqs = q.get("faqs", [])
+    faq_sec = f"""
+<section class="tint">
+  <div class="wrap">
+    <div class="intro reveal"><h2>Common Questions</h2><p>Have another question? Call or text (817) 420-7696.</p></div>
+    <div class="reveal">{faq_html(faqs)}</div>
+  </div>
+</section>""" if faqs else ""
+    rel = q.get("related", [])
+    rel_sec = f"""
+<section>
+  <div class="wrap">
+    <div class="intro reveal"><h2>Where to Go Next</h2><p>The care pages behind this article.</p></div>
+    {related_html(rel)}
+  </div>
+</section>""" if rel else ""
+    stamp = f"Published {nice_date(date)}" + (f" · Updated {nice_date(updated)}" if updated != date else "")
+    if draft: stamp = "Draft, not published yet"
+    body = f'''<section class="page-hero">
+  <div class="wrap">
+    <a class="crumb" href="{{{{root}}}}blog/">Blog</a>
+    <h1>{lines}</h1>
+    <p class="lede">{esc(q["lede"])}</p>
+    <div class="byline"><span class="dot"><img src="{{{{root}}}}assets/cc-mark-olive.png" alt=""></span><span>By <b>Dr. Jon "Rudy" Urrutia, DC</b><br>{stamp} · {q.get("minutes", 5)} min read</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <article class="post reveal">
+{q["body"].strip()}
+      <p class="post-note">This article is for education and is not a diagnosis. If something here sounds like you, get it checked. Sudden weakness, numbness or trouble speaking is an emergency: call 911.</p>
+    </article>
+  </div>
+</section>
+{faq_sec}{rel_sec}
+<section class="cta-band">
+  <div class="wrap"><div class="inner reveal">
+    <div><h2>{esc(q.get("cta_h", "Want a Real Answer for Your Pain?"))}</h2><p>{esc(q.get("cta_p", "Book online in under a minute, or call or text (817) 420-7696. Se habla español."))}</p></div>
+    <div class="btns"><a class="btn btn-primary" href="{{{{jane}}}}" data-jane="{k}">{esc(label)}</a><a class="btn btn-ghost" href="tel:+18174207696">Call Us</a></div>
+  </div></div>
+</section>'''
+    article = {"@type": "BlogPosting", "@id": url + "#article", "headline": q["title_short"] if q.get("title_short") else " ".join(q["h1"]),
+               "description": q["desc"], "url": url, "mainEntityOfPage": {"@id": url + "#page"}, "inLanguage": "en-US",
+               "datePublished": date, "dateModified": updated, "image": SITE + "assets/og.jpg",
+               "author": {"@id": SITE + "team/#dr-rudy"}, "publisher": {"@id": SITE + "#clinic"},
+               "keywords": ", ".join(q.get("keywords", []))}
+    ld = [article] + ([faq_ld(faqs)] if faqs else [])
+    m = {"path": path, "nav": "blog", "title": q["title"], "desc": q["desc"], "page_type": "WebPage", "doctor": True,
+         "trail": [("Home", ""), ("Blog", "blog/"), (" ".join(q["h1"]), path + "/")], "ld": ld}
+    if draft: m["noindex"] = True
+    return m, body
+
+def blog_index(pub):
+    items = []
+    for q in pub:
+        items.append(f'<a href="{{{{root}}}}blog/{q["slug"]}/" class="reveal"><span class="when">{nice_date(q["date"])}</span><h3>{esc(" ".join(q["h1"]))}</h3><p>{esc(q["lede"])}</p><span class="go">Read the article {ARROW}</span></a>')
+    body = f'''<section class="page-hero">
+  <div class="wrap">
+    <a class="crumb" href="{{{{root}}}}">Home</a>
+    <h1><span class="line"><span>The CVC Spine</span></span> <span class="line"><span>Blog</span></span></h1>
+    <p class="lede">Plain-English answers about back and neck pain, neuropathy, shockwave therapy and staying active in Colleyville, Southlake and Keller. Written by Dr. Rudy.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="related post-list">{"".join(items)}</div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap"><div class="inner reveal">
+    <div><h2>Rather Talk It Through?</h2><p>Call or text (817) 420-7696. A real person answers. Se habla español.</p></div>
+    <div class="btns"><a class="btn btn-primary" href="{{{{jane}}}}" data-jane="special">Book Your $67 Visit</a><a class="btn btn-ghost" href="tel:+18174207696">Call Us</a></div>
+  </div></div>
+</section>'''
+    blog = {"@type": "Blog", "@id": SITE + "blog/#blog", "name": "The CVC Spine Blog", "url": SITE + "blog/",
+            "publisher": {"@id": SITE + "#clinic"}, "inLanguage": "en-US",
+            "blogPost": [{"@id": SITE + "blog/" + q["slug"] + "/#article"} for q in pub]}
+    m = {"path": "blog", "nav": "blog", "title": "Blog | Back Pain, Neuropathy + Shockwave Answers | Colleyville Chiropractic",
+         "desc": "Plain-English articles from Dr. Rudy on back and neck pain, neuropathy, shockwave therapy and staying active in Colleyville, Southlake and Keller, TX.",
+         "page_type": "CollectionPage", "trail": [("Home", ""), ("Blog", "blog/")], "ld": [blog]}
+    return m, body
+
+POSTS, PUBLISHED = load_posts()
+
 # ---------------------------------------------------------------- build
 built = []
 for src in sorted((ROOT / "src").glob("*.html")):
@@ -645,6 +761,12 @@ for s in SERVICES:
 built.append(write(*hub_page_es()))
 built.append(write(*hub_page()))
 built.append(write(*faq_page()))
+drafts = []
+for q in POSTS:
+    out = write(*post_page(q))
+    (built if q.get("status") == "published" else drafts).append(out)
+if PUBLISHED:
+    built.append(write(*blog_index(PUBLISHED)))
 
 # sitemap
 paths = sorted({str(p.relative_to(ROOT)).replace("index.html", "") for p in built if p.name != "404.html"})
@@ -652,6 +774,7 @@ urls = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" 
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 
 # llms.txt (summary for AI assistants)
+blog_line = (f"- [Blog]({SITE}blog/): articles by Dr. Rudy. Latest: " + "; ".join(f"[{' '.join(q['h1'])}]({SITE}blog/{q['slug']}/)" for q in PUBLISHED[:5]) + "\n") if PUBLISHED else ""
 svc_lines = "\n".join(f"- [{s['name']}]({SITE}{s['path']}/): {s['what']}" for s in SERVICES)
 (ROOT / "llms.txt").write_text(f"""# {NAME}
 
@@ -675,6 +798,6 @@ svc_lines = "\n".join(f"- [{s['name']}]({SITE}{s['path']}/): {s['what']}" for s 
 - [FAQs]({SITE}faqs/)
 - [Team]({SITE}team/)
 - [Contact]({SITE}contact/)
-- [Inicio en español]({SITE}es/): Spanish homepage. [Servicios]({SITE}es/servicios/), [Neuropatía / NeuroPath]({SITE}es/neuropatia/), [Precios]({SITE}es/precios/), [Contacto]({SITE}es/contacto/)
+{blog_line}- [Inicio en español]({SITE}es/): Spanish homepage. [Servicios]({SITE}es/servicios/), [Neuropatía / NeuroPath]({SITE}es/neuropatia/), [Precios]({SITE}es/precios/), [Contacto]({SITE}es/contacto/)
 """)
-print(len(built), "pages built")
+print(len(built), "pages built", f"+ {len(drafts)} draft post(s) (noindex, not in sitemap)" if drafts else "")
