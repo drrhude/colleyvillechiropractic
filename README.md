@@ -79,3 +79,6 @@ Not linked from the site, `noindex`, and not in the sitemap.
 ## Photos
 - Web-ready images live in `assets/img/` as `<name>-<width>.webp`. Treatment-page photos are mapped in `PHOTOS` in `tools/build.py`; pages without one show a branded "At a Glance" panel.
 - Hero video: `assets/hero.mp4` (trimmed, captions cropped, no audio) with `assets/hero-poster.webp`.
+
+## Google review count (automatic)
+`.github/workflows/update-reviews.yml` runs daily, pulls the rating + review count from the Google Places API (`tools/update_reviews.py`) and commits if it changed. Needs repo secret `GOOGLE_PLACES_API_KEY` (optional `GOOGLE_PLACE_ID`). Manual refresh: Actions tab → "Update Google review count" → Run workflow.

@@ -1,0 +1,30 @@
+name: Update Google review count
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # daily, ~5:17 AM Central
+  workflow_dispatch:         # "Run workflow" button for an on-demand refresh
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull rating + count from Google
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ secrets.GOOGLE_PLACE_ID }}
+        run: python3 tools/update_reviews.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "review-bot"
+          git config user.email "review-bot@users.noreply.github.com"
+          git commit -am "Auto-update Google review count"
+          git push
