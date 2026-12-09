@@ -1,7 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Moved</title>
-<link rel="canonical" href="https://www.colleyvillechiropractic.com/">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://www.colleyvillechiropractic.com/">
-<script>location.replace("https://www.colleyvillechiropractic.com/")</script>
-</head><body><p>Opening <a href="https://www.colleyvillechiropractic.com/">https://www.colleyvillechiropractic.com/</a>.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Portal | Colleyville Chiropractic</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1F251D; --olive:#4A5040; --sage:#A9AE98; --mist:#EAEAE1;
+  --paper:#F8F7F2; --ink:#141714; --muted:#5E6157; --brass:#B4935A; --cream:#ECE6D9;
+  --serif:"Newsreader", Georgia, serif; --sans:"Hanken Grotesk", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--pine);color:var(--cream);padding:28px 16px 32px}
+.wrap{max-width:960px;margin:0 auto;width:100%}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{height:44px;width:auto;display:block}
+.when{font-size:14px;color:var(--sage);text-align:right}
+.when b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--cream)}
+main{flex:1;padding:32px 16px 48px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:28px}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+a.tile{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--mist);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s, border-color .15s, box-shadow .15s}
+a.tile:hover,a.tile:focus-visible{border-color:var(--sage);transform:translateY(-2px);box-shadow:0 8px 24px rgba(31,37,29,.08);outline:none}
+.ico{flex:none;width:44px;height:44px;border-radius:10px;background:var(--mist);display:grid;place-items:center;color:var(--olive)}
+.ico svg{width:22px;height:22px}
+.tile.main .ico{background:var(--olive);color:var(--cream)}
+.tile h3{font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:4px}
+.tile p{font-size:14px;color:var(--muted);line-height:1.4}
+.tile code{font-size:12px;color:var(--brass);display:block;margin-top:8px}
+footer{padding:20px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--mist)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--olive)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="/" aria-label="Colleyville Chiropractic home"><img src="/assets/logo-cream.png" alt="Colleyville Chiropractic | CVC Spine"></a>
+  <div class="when"><b id="day">&nbsp;</b><span id="date">&nbsp;</span></div>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Staff Portal</h1>
+  <p class="sub">One place for every screen. Bookmark this page.</p>
+
+  <h2>Doctor</h2>
+  <div class="grid">
+    <a class="tile main" href="/portal/doctor/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <div><h3>Waiting Room</h3><p>Who's checked in, chart and sign notes.</p><code>/portal/doctor</code></div>
+    </a>
+    <a class="tile" href="/portal/neuro-exam/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+      <div><h3>NeuroPath Exam</h3><p>Neuropathy exam and patient plan packet.</p><code>/portal/neuro-exam</code></div>
+    </a>
+    <a class="tile" href="/portal/plan-builder/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <div><h3>Plan Builder</h3><p>Build a care plan and print it.</p><code>/portal/plan-builder</code></div>
+    </a>
+  </div>
+
+  <h2>Front Desk</h2>
+  <div class="grid">
+    <a class="tile main" href="/portal/front-desk/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg></span>
+      <div><h3>Front Desk</h3><p>Check-ins, checkouts, visit codes.</p><code>/portal/front-desk</code></div>
+    </a>
+    <a class="tile" href="/portal/kiosk/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+      <div><h3>iPad Kiosk</h3><p>Patient sign-in screen for the front iPad.</p><code>/portal/kiosk</code></div>
+    </a>
+    <a class="tile" href="/paperwork/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+      <div><h3>Patient Paperwork</h3><p>At-home link to text or email patients.</p><code>/paperwork</code></div>
+    </a>
+  </div>
+
+  <h2>Business</h2>
+  <div class="grid">
+    <a class="tile main" href="/portal/dashboard/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>
+      <div><h3>Practice Dashboard</h3><p>Weekly numbers from Jane.</p><code>/portal/dashboard</code></div>
+    </a>
+    <a class="tile" href="https://colleyvillechiropractic.janeapp.com/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <div><h3>Jane</h3><p>Schedule, billing and charts.</p><code>janeapp.com</code></div>
+    </a>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <span>Colleyville Chiropractic | CVC Spine · Staff only</span>
+  <a href="/">Back to website</a>
+</div></footer>
+
+<script>
+(function(){
+  var d=new Date();
+  document.getElementById('day').textContent=d.toLocaleDateString('en-US',{weekday:'long'});
+  document.getElementById('date').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+})();
+</script>
+</body>
+</html>
