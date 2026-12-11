@@ -257,7 +257,9 @@ footer a:hover{color:#fff}
 .years{display:inline-block;font-size:14px;font-weight:600;color:var(--olive);border:1px solid rgba(74,80,64,.35);border-radius:999px;padding:7px 16px;margin-bottom:22px}
 .rotator{font-size:clamp(44px,7vw,88px);font-weight:300}
 .rot{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;min-width:5ch;text-align:left}
-.rot-word{display:inline-block;position:relative}
+.rot-word{display:inline-block;position:relative;white-space:nowrap}
+.rot{white-space:nowrap}
+.rot-stack .rot{display:block;width:max-content;max-width:100%}
 .rot-word::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:2px;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease) .25s}
 .rot-word.show::after{transform:scaleX(1)}
 .rot-word.out{animation:wordOut .45s var(--ease) forwards}

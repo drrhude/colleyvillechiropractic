@@ -108,6 +108,31 @@ const rot=document.querySelector(".rot-word");
 const words=(rot&&rot.dataset.words)?rot.dataset.words.split("|"):["Families","Athletes","Kids","Expecting Moms","Grandparents","Weekend Warriors","Everyone"];
 const lastWord=words[words.length-1];
 if(rot){
+  /* Lock the heading's layout so it never jumps between 1 and 2 lines:
+     measure every word, and if "Care for" + the longest word won't fit on one line,
+     put the word on its own line (always) and shrink it just enough to fit. */
+  const box=rot.parentElement, h2=box.parentElement;
+  const meas=document.createElement("span");
+  meas.setAttribute("aria-hidden","true");
+  meas.style.cssText="position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none";
+  const fitRot=()=>{
+    box.style.fontSize=""; h2.classList.remove("rot-stack");
+    box.appendChild(meas);
+    let max=0;
+    words.forEach(w=>{ meas.textContent=w; max=Math.max(max,meas.getBoundingClientRect().width); });
+    meas.textContent=(h2.firstChild&&h2.firstChild.nodeType===3)?h2.firstChild.textContent:"";
+    const prefix=meas.getBoundingClientRect().width;
+    box.removeChild(meas);
+    const avail=h2.clientWidth;
+    if(!avail||!max) return;
+    if(prefix+max+8>avail){
+      h2.classList.add("rot-stack");
+      if(max>avail) box.style.fontSize=(Math.floor(avail/max*97)/100)+"em";
+    }
+  };
+  fitRot();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitRot);
+  let rt; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(fitRot,120); });
   let wi=0;
   const showLine=()=>{ if(words[wi]===lastWord) rot.classList.add("show"); else rot.classList.remove("show"); };
   if(!reduce) setInterval(()=>{
